@@ -70,14 +70,12 @@ body {
   /* Glassmorphism surface: 12px blur + 1px border at 5% opacity (per brief) */
   .glass {
     backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
     background-color: rgba(253, 248, 243, 0.72);
     border-bottom: 1px solid rgba(38, 38, 38, 0.05);
   }
 
   .glass-panel {
     backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
     background-color: rgba(253, 248, 243, 0.78);
     border: 1px solid rgba(38, 38, 38, 0.05);
   }
@@ -103,6 +101,24 @@ body {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Mobile performance.
+   Stacked backdrop-filters over a fixed, scroll-scrubbed video force a full
+   repaint of every blurred surface on each seek, which is what makes this
+   pattern stutter on phones. Cheaper blur plus more opaque surfaces keeps the
+   look while cutting the per-frame cost — and the extra opacity only helps
+   text contrast. */
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(8px) saturate(130%);
+    background-color: rgba(253, 248, 243, 0.9);
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(8px) saturate(130%);
+    background-color: rgba(253, 248, 243, 0.92);
+  }
 }
 
 /* Accessibility: honour reduced-motion across CSS and Framer Motion */

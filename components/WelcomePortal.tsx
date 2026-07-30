@@ -30,6 +30,7 @@ import {
   type VillaId,
 } from "@/lib/data";
 import { fadeUp, staggerParent } from "./motion";
+import ScrollVideoBackground from "./ScrollVideoBackground";
 import { Label, WhatsappButton } from "./ui";
 
 const CATEGORY_ICONS: Record<
@@ -91,11 +92,13 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
   const anyPending = Object.values(info).some(isPlaceholder);
 
   return (
-    <main className="relative min-h-screen px-5 py-14 sm:px-8 sm:py-20">
-      {/* Soft brand wash — no parallax here; this page is for reading, not selling */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sand via-cream to-sand"
+    // min-h-dvh, not min-h-screen: 100vh ignores mobile browser chrome and
+    // leaves a dead strip under the fold on iOS Safari.
+    <main className="relative min-h-dvh px-5 py-14 sm:px-8 sm:py-20">
+      {/* Scroll-scrubbed video backdrop — hidden portal only. */}
+      <ScrollVideoBackground
+        src="/video/portal-bg.mp4"
+        poster={villa.images[0].src}
       />
 
       <motion.div
@@ -297,13 +300,13 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
         >
           <Link
             href={`/welcome?villa=${other}`}
-            className="transition-colors duration-1000 ease-lux hover:text-blush-text"
+            className="inline-flex min-h-11 items-center px-2 py-2.5 transition-colors duration-1000 ease-lux hover:text-blush-text"
           >
             מתארחים ב{villasById[other].name}? לחצו כאן
           </Link>
           <Link
             href="/"
-            className="transition-colors duration-1000 ease-lux hover:text-blush-text"
+            className="inline-flex min-h-11 items-center px-2 py-2.5 transition-colors duration-1000 ease-lux hover:text-blush-text"
           >
             חזרה לאתר
           </Link>
