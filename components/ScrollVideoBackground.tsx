@@ -115,13 +115,17 @@ export default function ScrollVideoBackground({
         className="size-full object-cover"
       />
 
-      {/* Cream scrim. The portal is a reading page — WiFi codes, times, house
-          rules — so legibility outranks how much footage shows through. Ink on
-          cream at this opacity stays comfortably past AA over any frame. */}
-      <div className="absolute inset-0 bg-cream/88" />
+      {/* Light base scrim — enough to key the footage to the brand cream
+          without hiding it. */}
+      <div className="absolute inset-0 bg-cream/45" />
 
-      {/* Soft edge vignette to seat the content column */}
-      <div className="absolute inset-0 bg-gradient-to-b from-cream/70 via-transparent to-cream/90" />
+      {/* Banded veil. Loose text sits at the very top (the display heading and
+          intro) and the very bottom (the nav links); everything between is
+          inside glass panels that carry their own opacity. So the veil is
+          heavy at both ends and nearly clear through the middle, which is
+          where the video actually shows. Combined with the base, the ends
+          reach ~0.92 while the middle stays around 0.59. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-cream/75 via-cream/20 to-cream/75" />
     </div>
   );
 }

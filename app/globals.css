@@ -109,15 +109,17 @@ body {
    pattern stutter on phones. Cheaper blur plus more opaque surfaces keeps the
    look while cutting the per-frame cost — and the extra opacity only helps
    text contrast. */
-@media (max-width: 640px) {
-  .glass {
-    backdrop-filter: blur(8px) saturate(130%);
-    background-color: rgba(253, 248, 243, 0.9);
-  }
+@layer components {
+  @media (max-width: 640px) {
+    .glass {
+      backdrop-filter: blur(8px) saturate(130%);
+      background-color: rgba(253, 248, 243, 0.9);
+    }
 
-  .glass-panel {
-    backdrop-filter: blur(8px) saturate(130%);
-    background-color: rgba(253, 248, 243, 0.92);
+    .glass-panel {
+      backdrop-filter: blur(8px) saturate(130%);
+      background-color: rgba(253, 248, 243, 0.92);
+    }
   }
 }
 

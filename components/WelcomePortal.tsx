@@ -15,7 +15,6 @@ import {
   MapPin,
   ShoppingCart,
   ShowerHead,
-  TriangleAlert,
   Waves,
   Wifi,
   type LucideIcon,
@@ -64,7 +63,6 @@ function InfoRow({
   label: string;
   value: string;
 }) {
-  const pending = isPlaceholder(value);
   return (
     <div className="flex items-start gap-4 border-b border-ink/8 py-5 last:border-0">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blush/35 text-ink">
@@ -72,11 +70,7 @@ function InfoRow({
       </span>
       <div className="min-w-0">
         <Label>{label}</Label>
-        <p
-          className={`mt-1.5 text-base font-bold break-words ${
-            pending ? "text-ink-soft italic" : "text-ink"
-          }`}
-        >
+        <p className="mt-1.5 text-base font-bold break-words text-ink">
           {value}
         </p>
       </div>
@@ -88,8 +82,6 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
   const villa = villasById[villaId];
   const info = guestInfo[villaId];
   const other: VillaId = villaId === "lumina" ? "aura" : "lumina";
-
-  const anyPending = Object.values(info).some(isPlaceholder);
 
   return (
     // min-h-dvh, not min-h-screen: 100vh ignores mobile browser chrome and
@@ -145,37 +137,31 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
         <motion.section
           variants={fadeUp}
           aria-labelledby="quick-info"
-          className="glass-panel mt-8 rounded-[2rem] p-7 sm:p-9"
+          className="glass-panel mt-8 rounded-[2rem] bg-cream/75 p-7 sm:p-9"
         >
           <h2 id="quick-info" className="h-display text-2xl text-ink">
             מידע מהיר
           </h2>
 
-          {anyPending && (
-            <p className="mt-5 flex items-start gap-2.5 rounded-2xl border border-ink/10 bg-sand/70 p-4 text-xs leading-relaxed text-ink-soft">
-              <TriangleAlert
-                className="mt-0.5 size-4 shrink-0 text-blush-text"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-              <span>
-                חלק מהפרטים עדיין לא הוזנו. ניתן להשלים אותם בקובץ{" "}
-                <code className="rounded bg-cream px-1.5 py-0.5 font-mono text-[11px]">
-                  lib/data.ts
-                </code>{" "}
-                תחת <code className="font-mono text-[11px]">guestInfo</code>.
-              </span>
-            </p>
-          )}
-
+          {/* Rows whose value is still a placeholder are omitted rather than
+              shown half-filled. Guests should never see internal TODO text. */}
           <div className="mt-4">
-            <InfoRow icon={Wifi} label="רשת WiFi" value={info.wifiNetwork} />
-            <InfoRow
-              icon={KeyRound}
-              label="סיסמת WiFi"
-              value={info.wifiPassword}
-            />
-            <InfoRow icon={Clock} label="שעת כניסה" value={info.checkIn} />
+            {(
+              [
+                { icon: Wifi, label: "רשת WiFi", value: info.wifiNetwork },
+                { icon: KeyRound, label: "סיסמת WiFi", value: info.wifiPassword },
+                { icon: Clock, label: "שעת כניסה", value: info.checkIn },
+              ] as const
+            )
+              .filter((row) => !isPlaceholder(row.value))
+              .map((row) => (
+                <InfoRow
+                  key={row.label}
+                  icon={row.icon}
+                  label={row.label}
+                  value={row.value}
+                />
+              ))}
           </div>
         </motion.section>
 
@@ -184,7 +170,7 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
         <motion.section
           variants={fadeUp}
           aria-labelledby="portal-equipped"
-          className="glass-panel mt-6 rounded-[2rem] p-7 sm:p-9"
+          className="glass-panel mt-6 rounded-[2rem] bg-cream/75 p-7 sm:p-9"
         >
           <h2 id="portal-equipped" className="h-display text-2xl text-ink">
             {guestGuide.equippedLead}
@@ -241,7 +227,7 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
         <motion.section
           variants={fadeUp}
           aria-labelledby="portal-amenities"
-          className="glass-panel mt-6 rounded-[2rem] p-7 sm:p-9"
+          className="glass-panel mt-6 rounded-[2rem] bg-cream/75 p-7 sm:p-9"
         >
           <h2 id="portal-amenities" className="h-display text-2xl text-ink">
             מה יש בנכס
