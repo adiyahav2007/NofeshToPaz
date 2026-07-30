@@ -62,6 +62,51 @@ export const guestInfo: Record<VillaId, GuestInfo> = {
 export const isPlaceholder = (value: string) => value === TODO;
 
 /* -------------------------------------------------------------------------- */
+/* Guest guide — shown on /welcome. Supplied by the owner, applies to both     */
+/* properties, so it is stored once and rendered on each portal.               */
+/* -------------------------------------------------------------------------- */
+
+export const guestGuide = {
+  intro:
+    "תודה שבחרתם להתארח אצלנו! הנה כמה פרטים שבטח תרצו לדעת לפני ההגעה לחופשה.",
+  equippedLead: "הוילה שלנו מאובזרת לחלוטין וכוללת:",
+
+  categories: [
+    {
+      icon: "kitchen" as const,
+      title: "מטבח מאובזר",
+      text: "כוסות, צלחות, סכו״ם, סירים, מחבתות, כיריים, מיקרוגל, מקרר גדול, תמי 4 וכל מה שצריך בשביל לבשל ארוחה טעימה ומפנקת.",
+    },
+    {
+      icon: "bed" as const,
+      title: "חדרי שינה",
+      text: "מצעים, שמיכות, כריות ומגבות — 2 מגבות לכל אורח. בשהייה של 4 לילות ומעלה המגבות יוחלפו במהלך השהות.",
+    },
+    {
+      icon: "shower" as const,
+      title: "מקלחות",
+      text: "שמפו, מרכך וסבון גוף.",
+    },
+    {
+      icon: "pool" as const,
+      title: "בריכה",
+      text: "גדולה ומפנקת, עם אפשרות לגידור. הגדר מודולרית, ניתנת לפירוק והרכבה בפשטות ונמצאת תמידית בוילה.",
+    },
+  ],
+
+  perks: [
+    { icon: "shabbat" as const, text: "מיחם ופלטה לשומרי שבת" },
+    { icon: "parking" as const, text: "חניה בחינם צמוד לוילה" },
+    { icon: "market" as const, text: "סופרמרקט במרחק הליכה" },
+    { icon: "wifi" as const, text: "WiFi חינם" },
+    { icon: "console" as const, text: "קונסולת משחקים X-BOX" },
+  ],
+
+  outro:
+    "אם יש לכם עוד שאלות או בקשות, נשמח לענות ולעזור בכל עת. שתהיה לכם חופשה מהנה ונעימה — נתראה בקרוב!",
+};
+
+/* -------------------------------------------------------------------------- */
 /* Villas                                                                     */
 /* -------------------------------------------------------------------------- */
 

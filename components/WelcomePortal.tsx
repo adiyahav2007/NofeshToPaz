@@ -4,15 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  BedDouble,
+  Car,
   Check,
+  ChefHat,
   Clock,
+  Flame,
+  Gamepad2,
   KeyRound,
   MapPin,
+  ShoppingCart,
+  ShowerHead,
   TriangleAlert,
+  Waves,
   Wifi,
+  type LucideIcon,
 } from "lucide-react";
 import {
   contact,
+  guestGuide,
   guestInfo,
   isPlaceholder,
   villasById,
@@ -21,6 +31,27 @@ import {
 } from "@/lib/data";
 import { fadeUp, staggerParent } from "./motion";
 import { Label, WhatsappButton } from "./ui";
+
+const CATEGORY_ICONS: Record<
+  (typeof guestGuide.categories)[number]["icon"],
+  LucideIcon
+> = {
+  kitchen: ChefHat,
+  bed: BedDouble,
+  shower: ShowerHead,
+  pool: Waves,
+};
+
+const PERK_ICONS: Record<
+  (typeof guestGuide.perks)[number]["icon"],
+  LucideIcon
+> = {
+  shabbat: Flame,
+  parking: Car,
+  market: ShoppingCart,
+  wifi: Wifi,
+  console: Gamepad2,
+};
 
 /** One row of the Quick Info Card. Flags values still awaiting real content. */
 function InfoRow({
@@ -81,8 +112,7 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
             <span className="mt-2 block text-blush-text">{villa.name}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-ink-soft">
-            שמחים לארח אתכם. כאן תמצאו את כל הפרטים החשובים לשהות שלכם — ואם
-            צריך משהו, אנחנו במרחק הודעה.
+            {guestGuide.intro}
           </p>
         </motion.div>
 
@@ -146,7 +176,65 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
           </div>
         </motion.section>
 
-        {/* Amenities */}
+        {/* What the property comes stocked with — owner-supplied, shared by
+            both properties. */}
+        <motion.section
+          variants={fadeUp}
+          aria-labelledby="portal-equipped"
+          className="glass-panel mt-6 rounded-[2rem] p-7 sm:p-9"
+        >
+          <h2 id="portal-equipped" className="h-display text-2xl text-ink">
+            {guestGuide.equippedLead}
+          </h2>
+
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            {guestGuide.categories.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.icon];
+              return (
+                <div
+                  key={cat.title}
+                  className="rounded-2xl border border-ink/8 bg-cream/60 p-5"
+                >
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-blush/35 text-ink">
+                    <Icon
+                      className="size-4.5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-ink">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {cat.text}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Perks */}
+          <ul className="mt-7 grid gap-2.5 border-t border-ink/8 pt-7 sm:grid-cols-2">
+            {guestGuide.perks.map((perk) => {
+              const Icon = PERK_ICONS[perk.icon];
+              return (
+                <li
+                  key={perk.text}
+                  className="flex items-center gap-3 text-sm font-semibold text-ink"
+                >
+                  <Icon
+                    className="size-4 shrink-0 text-blush-text"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>{perk.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </motion.section>
+
+        {/* Villa-specific highlights */}
         <motion.section
           variants={fadeUp}
           aria-labelledby="portal-amenities"
@@ -183,8 +271,8 @@ export default function WelcomePortal({ villaId }: { villaId: VillaId }) {
           <h2 className="h-display mt-5 text-3xl text-cream sm:text-4xl">
             אנחנו כאן בשבילכם.
           </h2>
-          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-cream/70">
-            {contact.hostName} זמין עבורכם לכל שאלה או בקשה במהלך השהות.
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-cream/70">
+            {guestGuide.outro}
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
