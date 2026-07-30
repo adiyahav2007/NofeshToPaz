@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+@theme {
+  /* ---- Brand palette (per brief) ---- */
+  --color-cream: #fdf8f3; /* primary background */
+  --color-sand: #f5f0eb; /* secondary background */
+  --color-blush: #e4a4bd; /* accent / interactive */
+  --color-blush-deep: #d98aa8; /* accent hover — fills/borders only */
+  /* Accent for TEXT. The brand blush (#e4a4bd) is 2.03:1 on cream and
+     blush-deep is 2.44:1 — both fail WCAG AA even at display sizes. This is
+     the lightest hue-matched rose that clears 4.5:1 on cream (4.99) and
+     sand (4.65), so accent text stays on-brand and readable. */
+  --color-blush-text: #ad4a70;
+  --color-ink: #262626; /* primary text */
+  --color-ink-soft: #6b6461; /* muted text */
+  --color-line: rgba(38, 38, 38, 0.1);
+
+  /* ---- Type ---- */
+  --font-sans: var(--font-assistant), "Assistant", system-ui, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Spacious rhythm (density 3/10 per UI UX Pro Max) ---- */
+  --spacing-section: 7rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Anchor targets clear the sticky header */
+  scroll-padding-top: 6rem;
+  background-color: var(--color-cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* These live in @layer components so plain Tailwind utilities still win.
+   Unlayered CSS beats every layered rule, so an unlayered `.label-util`
+   would make `text-[15px]` a no-op. */
+@layer components {
+  /* Headings: 700-800, tight tracking, compressed leading (per brief).
+     Note: Assistant's heaviest cut is 800 — it is the heaviest weight of any
+     Hebrew-capable geometric sans on Google Fonts. */
+  .h-display {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+  }
+
+  /* Utility label: 10px / 800 / 0.4em tracking (per brief).
+     Size is overridable per-instance via a text-* utility. */
+  .label-util {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* Glassmorphism surface: 12px blur + 1px border at 5% opacity (per brief) */
+  .glass {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    background-color: rgba(253, 248, 243, 0.72);
+    border-bottom: 1px solid rgba(38, 38, 38, 0.05);
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    background-color: rgba(253, 248, 243, 0.78);
+    border: 1px solid rgba(38, 38, 38, 0.05);
+  }
+
+  /* Grayscale -> color + scale on hover (per brief) */
+  .media-reveal {
+    filter: grayscale(100%);
+    transform: scale(1);
+    transition:
+      filter 1s var(--ease-lux),
+      transform 1s var(--ease-lux);
+  }
+
+  .group:hover .media-reveal,
+  .group:focus-visible .media-reveal {
+    filter: grayscale(0%);
+    transform: scale(1.08);
+  }
+}
+
+/* Keyboard focus — visible in every interactive surface */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Accessibility: honour reduced-motion across CSS and Framer Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .media-reveal,
+  .group:hover .media-reveal {
+    transition: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
